@@ -1,0 +1,135 @@
+{% extends "admin/layouts/base.html" %}
+{% block content %}
+   <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Order List</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="{{  url_for('dashboard') }}">Dashboard</a></li>
+              <li class="breadcrumb-item active"><a href="#">Orders</a></li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+     <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <!-- /.row -->
+        <div class="row">
+          <div class="col-12">
+            {% include 'admin/layouts/_alert_message.html' %}
+            <div class="card">
+              <div class="card">
+   <div class="card-body">
+      <form action="/admin/orders" method="GET">
+        <div class="row">
+            <div class="col-md-5">
+                <input type="text" name="client_information" class="form-control" 
+                       placeholder="Search by client information" 
+                       value="{{ search_values.get('client_information', '') }}">
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="order_id" class="form-control" 
+                       placeholder="Search by client Order Id" 
+                       value="{{ search_values.get('order_id', '') }}">
+            </div>
+            <div class="col-md-3">
+                <select name="status" class="form-control">
+                   <option value="">All Status</option>   
+                   <option value="Pending" {% if search_values.get('status') == 'Pending' %}selected{% endif %}>Pending</option>   
+                   <option value="Processing" {% if search_values.get('status') == 'Processing' %}selected{% endif %}>Processing</option>   
+                   <option value="Shifting" {% if search_values.get('status') == 'Shifting' %}selected{% endif %}>Shifting</option>   
+                   <option value="Delevered" {% if search_values.get('status') == 'Delevered' %}selected{% endif %}>Delivered</option>   
+                   <option value="Canceled" {% if search_values.get('status') == 'Canceled' %}selected{% endif %}>Canceled</option>   
+                </select>
+            </div>
+            <div class="col-md-1">
+              <button type="submit" class="btn btn-secondary">Search</button>
+            </div>
+        </div>
+      </form>
+   </div>
+</div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">List</h3>
+
+                <div class="card-tools">
+                  <div class="input-group input-group-sm" style="width: 150px;">
+                    <input type="text" name="table_search" class="form-control float-right" placeholder="Search">
+
+                    <div class="input-group-append">
+                      <button type="submit" class="btn btn-default">
+                        <i class="fas fa-search"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- /.card-header -->
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover text-nowrap">
+                  <thead>
+                    <tr>
+                      <th>S/I</th>
+                      <th>Order ID</th>
+                      <th>Name</th>
+                      <th>Phone</th>
+                      <th>Email</th>
+                      <th>Address</th>
+                      <th>Total Amount</th>
+                      <th>Status</th>
+                      <th>Payment_status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                   {% for order in orders %}
+                    <tr>
+                      <td>{{ loop.index }}</td>
+                      <td>{{ order.order_id }}</td>
+                      <td>{{ order.name }}</td>
+                      <td>{{ order.phone }}</td>
+                      <td>{{ order.email }}</td>
+                      <td>{{ order.address }}</td>
+                      <td>৳{{ order.total_amount }}</td>
+                      <td>{{ order.status }}</td>
+                      <td>{{ order.payment_status }}</td>
+                      <td class="form-inline">
+                         <!-- <a href="">Details</a> -->
+                         <a class="btn btn-primary btn-sm mr-1" href="{{ url_for('order_details', id=order['id']) }}">Details</a>
+                      </td>
+                    </tr>
+                  {% endfor %}
+
+                  {% if not orders %}
+                  <tr>
+                      <td colspan="7" style="text-align: center;">No Orders found.</td>
+                  </tr>
+                  {% endif %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+        <!-- /.row -->
+      </div>
+    </section>
+  
+{% endblock content %}
+
+
+

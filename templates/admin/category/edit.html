@@ -1,0 +1,84 @@
+{% extends "admin/layouts/base.html" %}
+{% block content %}
+   <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Category Edit</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="{{  url_for('dashboard') }}">Dashboard</a></li>
+              <li class="breadcrumb-item active"><a href="{{ url_for('category_index') }}">Category List</a></li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+  <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Fill this form</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <form method="POST" enctype="multipart/form-data">
+                <div class="card-body">
+                  <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" name="name" class="form-control" id="name" placeholder="Enter category name" value="{{ category.name }}">
+                  </div>
+                  <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea type="description" name="description" class="form-control" id="description" placeholder="Enter category description"> {{ category.description }} </textarea>
+                  </div>
+                   <div class="form-group">
+                       <div class="form-check">
+                            <input name="is_featured" type="checkbox" class="form-check-input" id="is_featured" {% if category.is_featured == 1 %} checked {% endif %}>
+                            <!-- {% if category['is_featured'] == 1 %} checked {% endif %} -->
+                            <label for="is_featured">Is Featured</label>
+                       </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Status</label>
+                    <div class="form-check">
+                        <input name="status" type="radio" class="form-check-input" id="active" value="Active" {% if category.status == 'Active' %} checked {% endif %}>
+                        <label for="active">Active</label>
+                    </div>
+                    <div class="form-check">
+                        <input name="status" type="radio" class="form-check-input" id="inactive" value="Inactive" {% if category.status == 'Inactive' %} checked {% endif %}>
+                        <label for="inactive">inactive</label>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="image">Image</label>
+                    <input name="image" type="file" class="form-control" id="image" placeholder="Upload Folder">
+                    {% if category['image'] %}
+                        <img src="{{ url_for('static', filename='images/' + category['image']) }}" width="100" class="img-thumbnail">
+                    {% else %}
+                        <span>No image uploaded</span>
+                    {% endif %}
+                  </div>
+
+                </div>
+                <!-- /.card-body -->
+
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary">Update</button>
+                </div>
+              </form>
+            </div>
+            <!-- /.card -->
+        <!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+{% endblock content %}

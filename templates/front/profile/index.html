@@ -1,0 +1,84 @@
+{% extends "front/layouts/base.html" %}
+
+{% block content %}                                            
+    <div class="hero-wrap hero-bread" style="background-image: url('{{ url_for('static', filename='front/images/bg_1.jpg') }}');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="#">Profile</a></span> <span class="mr-2"><a href="index.html">Profile</a></p>
+            <h1 class="mb-0 bread">My Profile</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="ftco-section contact-section bg-light">
+      <div class="container">
+      	<div class="row d-flex mb-5 contact-info">
+          <div class="w-100"></div>
+          <div class="col-md-3 d-flex">
+          	<div class="info bg-white p-4">
+	            <p><span>Name:</span> {{ latest_order.name }}</p>
+	          </div>
+          </div>
+          <div class="col-md-3 d-flex">
+          	<div class="info bg-white p-4">
+	            <p><span>Phone:</span> <a href="#">{{ latest_order.Phone}}</a></p>
+	          </div>
+          </div>
+          <div class="col-md-3 d-flex">
+          	<div class="info bg-white p-4">
+	            <p><span>Email:</span> <a href="#">{{ latest_order.email }}</a></p>
+	          </div>
+          </div>
+          <div class="col-md-3 d-flex">
+          	<div class="info bg-white p-4">
+	            <p><span>Address:</span> <a href="#">{{ latest_order.address }}</a></p>
+	          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ftco-section ftco-cart">
+			<div class="container">
+				<div class="row">
+    			<div class="col-md-12 ftco-animate">
+    				<div class="cart-list">
+	    				<table class="table">
+						    <thead class="thead-primary">
+						      <tr class="text-center">
+						        <th>ID</th>
+						        <th>Order_id</th>
+						        <th>Total_amount</th>
+						        <th>Status</th>
+						        <th>Payment_status</th>
+						        <th>Date</th>
+						        <th>Action</th>
+						      </tr>
+						    </thead>
+						    <tbody>
+                            {% for order in orders %}
+						      <tr class="text-center">
+						        <td>{{ loop.index }}</td>
+						        <td>{{ order.order_id }}</td>
+						        <td>{{ order.total_amount }}</td>
+						        <td>{{ order.status }}</td>
+						        <td>{{ order.payment_status }}</td>
+						        <td>{{ order.date }}</td>
+                                <td >
+                                   
+                                    <a class="btn btn-primary btn-sm mr-1" href="{{ url_for('profile_details', order_id=order.id) }}">Details</a>
+                                    <!-- <a class="btn btn-primary btn-sm mr-1" href="#">Details</a> -->
+                                </td>
+						      </tr><!-- END TR-->
+                              {% endfor %}
+						    </tbody>
+						  </table>
+					  </div>
+    			</div>
+    		</div>
+			</div>
+		</section>
+
+    
+
+{% endblock content %}

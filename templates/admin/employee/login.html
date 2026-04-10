@@ -1,0 +1,49 @@
+{% extends "admin/layouts/base.html" %}
+{% block content %}
+   <!-- Content Header (Page header) -->
+    <!-- /.content-header -->
+  <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Fill this form</h3>
+                
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <form method="POST" enctype="multipart/form-data">
+                <div class="card-body">
+                  <!-- <div class="form-group">
+                    <label for="user_name">User_name</label>
+                    <input type="text" name="user_name" class="form-control" id="user_name" placeholder="Enter employee user_name">
+                  </div> -->
+                  <div class="form-group">
+                    <label>Username, Email or Phone</label>
+                    <input type="text" name="login_id" class="form-control" 
+                          placeholder="Enter Username, Email or Phone" required>
+                </div>
+                  <div class="form-group">
+                      <label for="password">Password</label>
+                      <input type="password" name="password" class="form-control" id="password" placeholder="Enter employee password">
+                  </div>
+                </div>
+                  
+                <!-- /.card-body -->
+
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+              </form>
+            </div>
+            <!-- /.card -->
+        <!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+{% endblock content %}
+

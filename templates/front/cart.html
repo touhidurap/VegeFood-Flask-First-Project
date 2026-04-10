@@ -1,0 +1,141 @@
+{% extends "front/layouts/base.html" %}
+
+{% block content %}                                            
+    <div class="hero-wrap hero-bread" style="background-image: url('{{ url_for('static', filename='front/images/bg_1.jpg') }}');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="#">Home</a></span> <span class="mr-2"><a href="index.html">Cart</a></p>
+            <h1 class="mb-0 bread">My Cart</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="ftco-section ftco-cart">
+			<div class="container">
+				<div class="row">
+    			<div class="col-md-12 ftco-animate">
+    				<div class="cart-list">
+						{% if cart_items %}
+	    				<table class="table">
+						    <thead class="thead-primary">
+						      <tr class="text-center">
+						        <!-- <th>&nbsp;</th> -->
+								<th>Action</th>
+						        <!-- <th>&nbsp;</th> -->
+						        <th>Product Image</th>
+						        <th>Product Name</th>
+						        <th>Unit Price</th>
+						        <th>Quantity</th>
+						        <th>Subtotal</th>
+						        <!-- <th>Action</th> -->
+						      </tr>
+						    </thead>
+						    <tbody>
+								{% for item in cart_items %}
+						      <tr class="text-center">
+								 <td class="product-remove">
+									<a href="{{ url_for('cart', remove=item['id']) }}" 
+									onclick="return confirm('Are you confirm to delete?')">
+										<span class="ion-ios-close"></span>
+									</a>
+								 </td>
+								
+								 <td>
+									{% if item.image %}
+										<img class="img-fluid" width="100" src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.name }}">
+									{% else %}
+										<img class="img-fluid" src="{{ url_for('static', filename='images/no_image.webp') }}" alt="Default Image">
+									{% endif %}
+								 </td>
+						        
+						         <td class="product-name">
+						        	<h3>{{ item.name }}</h3>
+						         </td>
+						        
+						         <td class="price">Tk. {{ item.price }}</td>
+						         <td class="price">{{ item.quantity }}</td>
+						        
+						        <!-- <td class="quantity">
+						        	<div class="input-group mb-3">
+					             	<input type="text" name="quantity" class="quantity form-control input-number" value="1" min="1" max="100">
+					          	</div>
+					          </td> -->
+						        
+						         <td class="total">Tk. {{ item.price * item.quantity }}</td>
+						      </tr><!-- END TR-->
+							  {% endfor %}
+						    </tbody>
+						</table>
+						  <p style="text-align: right;"><strong>Total: ৳{{ total_amount }}</strong></p>
+						{% else %}
+							<p style="text-align: center; font-size: 33px; font-family: sans-serif;">Your cart is empty.</p>
+						{% endif %}    
+					  </div>
+    			</div>
+    		</div>
+			<div class="row justify-content-end">
+    			<div class="col-lg-4 mt-5 cart-wrap ftco-animate">
+    				<div class="cart-total mb-3">
+    					<h3>Coupon Code</h3>
+    					<p>Enter your coupon code if you have one</p>
+  						<form action="#" class="info">
+	              <div class="form-group">
+	              	<label for="">Coupon code</label>
+	                <input type="text" class="form-control text-left px-3" placeholder="">
+	              </div>
+	            </form>
+    				</div>
+    				<p><a href="checkout.html" class="btn btn-primary py-3 px-4">Apply Coupon</a></p>
+    			</div>
+    			<div class="col-lg-4 mt-5 cart-wrap ftco-animate">
+    				<div class="cart-total mb-3">
+    					<h3>Estimate shipping and tax</h3>
+    					<p>Enter your destination to get a shipping estimate</p>
+  						<form action="#" class="info">
+	              <div class="form-group">
+	              	<label for="">Country</label>
+	                <input type="text" class="form-control text-left px-3" placeholder="">
+	              </div>
+	              <div class="form-group">
+	              	<label for="country">State/Province</label>
+	                <input type="text" class="form-control text-left px-3" placeholder="">
+	              </div>
+	              <div class="form-group">
+	              	<label for="country">Zip/Postal Code</label>
+	                <input type="text" class="form-control text-left px-3" placeholder="">
+	              </div>
+	            </form>
+    				</div>
+    				<p><a href="checkout.html" class="btn btn-primary py-3 px-4">Estimate</a></p>
+    			</div>
+    			<div class="col-lg-4 mt-5 cart-wrap ftco-animate">
+    				<div class="cart-total mb-3">
+    					<h3>Cart Totals</h3>
+    					<p class="d-flex">
+    						<span>Total</span>
+    						<span>৳{{ total_amount }}</span>
+    					</p>
+    					<p class="d-flex">
+    						<span>Delivery</span>
+    						<span>৳0.00</span>
+    					</p>
+    					<p class="d-flex">
+    						<span>Discount</span>
+    						<span>0.00</span>
+    					</p>
+    					<hr>
+    					<p class="d-flex total-price">
+    						<span>Payable Total</span>
+    						<span>৳{{ total_amount }}</span>
+    					</p>
+    				</div>
+    				<p><a href="{{ url_for('checkout') }}" class="btn btn-primary py-3 px-4">Proceed to Checkout</a></p>
+    			</div>
+    		</div>
+    		
+			</div>
+		</section>
+    
+
+{% endblock content %}

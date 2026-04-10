@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% include 'front/layouts/_header.html' %}
+  </head>
+  <body class="goto-here">
+	<div class="py-1 bg-primary">
+        {% include 'front/layouts/_topNav.html' %}	
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+	    {% include 'front/layouts/_mainNav.html' %}
+	  </nav>
+    <!-- END nav -->
+    {% block content %}
+        <h1>From Basepage</h1>
+    {% endblock content %}
+
+
+	<section class="ftco-section ftco-no-pt ftco-no-pb py-5 bg-light">
+     {% include 'front/layouts/_newsletter.html' %}  
+    </section>
+    <footer class="ftco-footer ftco-section">
+      {% include 'front/layouts/_footer.html' %}
+    </footer>
+    
+  
+
+  <!-- loader -->
+  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+
+  {% include 'front/layouts/_js.html' %}
+    
+  </body>
+</html>
+
+

@@ -1,0 +1,75 @@
+{% extends "admin/layouts/base.html" %}
+{% block content %}
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">Category List</h1>
+      </div>
+      <div class="col-sm-6 text-right">
+        <a href="{{ url_for('category_create') }}" class="btn btn-primary">Add New Category</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="content">
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">All Food Categories</h3>
+      </div>
+      <div class="card-body">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Featured</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for category in categories %}
+            <tr>
+              <td>{{ category['id'] }}</td>
+              <td>
+                {% if category['image'] %}
+                  <img src="{{ url_for('static', filename='images/' + category['image']) }}" width="60" class="img-thumbnail">
+                {% else %}
+                  <span>No Image</span>
+                {% endif %}
+              </td>
+              <td>{{ category['name'] }}</td>
+              <td>
+                {% if category['is_featured'] == 1 %}
+                  <span class="badge badge-success">Yes</span>
+                {% else %}
+                  <span class="badge badge-secondary">No</span>
+                {% endif %}
+              </td>
+              <td>
+                <span class="badge {{ 'badge-info' if category['status'] == 'Active' else 'badge-danger' }}">
+                  {{ category['status'] }}
+                </span>
+              </td>
+              <td>
+                <a href="#" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{{ url_for('category_delete', id=category['id']) }}" 
+                   class="btn btn-sm btn-danger" 
+                   onclick="return confirm('Are you sure?')">Delete</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}
+
+                       <!-- <td><img src="{{ url_for('static', filename='images/' + category['image']) }}" width="80"></td> -->
+                      <!-- <td><img src="{{ url_for('static', filename='images/' + category.image) }}" width="60" class="img-thumbnail"></td> -->

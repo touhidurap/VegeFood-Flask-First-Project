@@ -1,0 +1,26 @@
+{% extends "front/layouts/base.html" %}
+
+{% block content %}                                            
+   <section class="ftco-section contact-section bg-light">
+      <div class="container">
+      	
+        <div class="row block-9 justify-content-center"> 
+            <div class="col-md-6 d-flex"> 
+            <form class="bg-white p-5 contact-form w-100"  method="POST", enctype="multipart/form-data"> 
+                <div class="form-group">
+        <input type="text" name="cust_login" id="cust_login" class="form-control" placeholder="Entre your email">
+      </div>
+      <div class="form-group">
+        <input type="text" name="password" id="password" class="form-control" placeholder="Entre your password">
+      </div>
+      <div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
+      
+    </form>
+  </div>
+</div>
+      </div>
+    </section>
+
+{% endblock content %}

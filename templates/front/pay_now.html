@@ -1,0 +1,48 @@
+{% extends "front/layouts/base.html" %}
+
+{% block content %}                                            
+    <div class="hero-wrap hero-bread" style="background-image: url('{{ url_for('static', filename='front/images/bg_1.jpg') }}');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="#">Home</a></span> <span class="mr-2"><a href="index.html">Cart</a></p>
+            <h1 class="mb-0 bread">My Cart</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="ftco-section ftco-cart">
+			<div class="container">
+              <h3 class="text-center">Order details</h3>
+			  <div class="row">
+    			<div class="col-md- ftco-animate">
+                    <table class="table table-bordered table-striped">
+                        <tr>
+                            <th>Order ID</th>
+                            <td>{{ order.order_id }}</td>
+                        </tr>
+                        <tr>
+                            <th>Customer Name</th>
+                            <td>{{ order.name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Phone Number</th>
+                            <td>{{ order.phone }}</td>
+                        </tr>
+                        <tr>
+                            <th>Total Amount</th>
+                            <td>৳{{ order.total_amount }}</td>
+                        </tr>
+                    </table>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 text-center">
+                    <a href="{{ url_for('payment_initiate', order_id=order['id']) }}" class="btn btn-success btn-lg">Pay Now</a>
+                </div>
+            </div>
+			</div>
+		</section>
+    
+
+{% endblock content %}

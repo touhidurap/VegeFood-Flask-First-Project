@@ -1,0 +1,120 @@
+{% extends "admin/layouts/base.html" %}
+{% block content %}
+   <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Product List</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="{{  url_for('dashboard') }}">Dashboard</a></li>
+              <li class="breadcrumb-item active"><a href="{{ url_for('product_create') }}">Create new Product</a></li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+     <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <!-- /.row -->
+        <div class="row">
+          <div class="col-12">
+            {% include 'admin/layouts/_alert_message.html' %}
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">List</h3>
+
+                <div class="card-tools">
+                  <div class="input-group input-group-sm" style="width: 150px;">
+                    <input type="text" name="table_search" class="form-control float-right" placeholder="Search">
+
+                    <div class="input-group-append">
+                      <button type="submit" class="btn btn-default">
+                        <i class="fas fa-search"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover text-nowrap">
+                  <thead>
+                    <tr>
+                      <th>S/I</th>
+                      <th>Name</th>
+                      <th>Category Name</th>
+                      <th>Description</th>
+                      <th>Color</th>
+                      <th>Size</th>
+                      <th>Stock</th>
+                      <th>Price</th>
+                      <th>Image</th>
+                      <th>Is Feature</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                   {% for product in products %}
+                    <tr>
+                      <td>{{ loop.index }}</td>
+                      <td>{{ product.name }}</td>
+                      <td>{{ product.category_name }}</td>
+                      <td>{{ product.description }}</td>
+                      <td>{{ product.color }}</td>
+                      <td>{{ product.size }}</td>
+                      <td>Tk. {{ product.price }}</td>
+                      <td>{{ product.stock }}</td>
+                      <td>
+                        {% if product['image'] %}
+                          <img src="{{ url_for('static', filename='images/' + product.image) }}" width="60" class="img-thumbnail">
+                        {% else %}
+                          <span>No Image</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                        {% if product['is_featured'] == 1 %}
+                          <span class="badge badge-success">Yes</span>
+                        {% else %}
+                          <span class="badge badge-secondary">No</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                          <span class="badge {{ 'badge-info' if product['status'] == 'Active' else 'badge-danger' }}">
+                            {{ product.status }}
+                          </span>
+                        </td>
+                      <td class="form-inline">
+                        <!-- <a class="btn btn-primary btn-sm mr-1" href="#">Edit</a> -->
+                         <a class="btn btn-primary btn-sm mr-1" href="{{ url_for('product_edit', id=product['id']) }}">Edit</a>
+                        <form class="form-inline" action="{{ url_for('product_delete', id=product['id']) }}" method="POST">
+                            <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('Are you confirm to delete?')">Delete</button>
+                        </form>
+                      </td>
+                    </tr>
+                  {% endfor %}
+
+                  {% if not products %}
+                  <tr>
+                      <td colspan="7" style="text-align: center;">No products found.</td>
+                  </tr>
+                  {% endif %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+        <!-- /.row -->
+      </div>
+    </section>
+  
+{% endblock content %}

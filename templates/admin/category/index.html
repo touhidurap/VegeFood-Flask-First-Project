@@ -1,0 +1,152 @@
+{% extends "admin/layouts/base.html" %}
+{% block content %}
+   <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Category List</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="{{  url_for('dashboard') }}">Dashboard</a></li>
+              <li class="breadcrumb-item active"><a href="{{ url_for('category_create') }}">Create new Category</a></li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+     <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <!-- /.row -->
+        <div class="row">
+          <div class="col-12">
+            {% include 'admin/layouts/_alert_message.html' %}
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">List</h3>
+
+                <div class="card-tools">
+                  <form action="{{ url_for('category_index') }}" method="GET">
+                    <div class="input-group input-group-sm" style="width: 150px;">
+                    <input type="text" name="table_search" class="form-control float-right" placeholder="Search" value="{{ search_query or '' }}">
+
+                    <div class="input-group-append">
+                      <button type="submit" class="btn btn-default">
+                        <i class="fas fa-search"></i>
+                      </button>
+                    </div>
+                    
+                  </div>
+                  </form>
+                </div>
+                <div class="card-tools">
+                    <div class="input-group input-group-sm" style="width: 160px;">
+                     <a href="{{ url_for('export_categories', table_search=search_query) }}" class="btn btn-success mb-3">
+                        <i class="fas fa-download"></i> Download CSV
+                     </a> 
+                    </div>
+                </div>
+              
+
+              <!-- /.card-header -->
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover text-nowrap">
+                  <thead>
+                    <tr>
+                      <th>S/I</th>
+                      <th>Name</th>
+                      <th>Description</th>
+                      <th>Image</th>
+                      <th>Is Feature</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for category in categories %}
+                    <tr>
+                      <td>{{ loop.index }}</td>
+                      <td>{{ category.name }}</td>
+                      <td>{{ category.description }}</td>
+                      <td>
+                        {% if category['image'] %}
+                          <img src="{{ url_for('static', filename='images/' + category.image) }}" width="60" class="img-thumbnail">
+                        {% else %}
+                          <span>No Image</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                        {% if category['is_featured'] == 1 %}
+                          <span class="badge badge-success">Yes</span>
+                        {% else %}
+                          <span class="badge badge-secondary">No</span>
+                        {% endif %}
+                      </td>
+                      <!-- <td>{{ "Yes" if category.is_featured == 1 else "No" }}</td> -->
+                       <td>
+                          <span class="badge {{ 'badge-info' if category['status'] == 'Active' else 'badge-danger' }}">
+                            {{ category.status }}
+                          </span>
+                        </td>
+                        <!-- <td>{{ category.status }}</td>  -->
+                        <!-- <td>{{ category['status'] }}</td>  -->
+                      <td class="form-inline">
+                        <!-- <a class="btn btn-primary btn-sm mr-1" href="/admin/category/edit{{ category.id }}">Edit</a> -->
+                        <a class="btn btn-primary btn-sm mr-1" href="{{ url_for('category_edit', id=category['id']) }}">Edit</a>
+                        <form class="form-inline" action="{{ url_for('category_delete', id=category['id']) }}" method="POST">
+                            <button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('Are you confirm to delete?')">Delete</button>
+                        </form>
+                      </td>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not categories %}
+                    <tr>
+                        <td colspan="7" style="text-align: center;">No category found.</td>
+                    </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+                </table>
+
+                <div class="card-footer clearfix">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p class="mb-0 text-muted">
+                            Showing Page <b>{{ page }}</b> of <b>{{ total_pages }}</b>
+                        </p>
+
+                        <nav aria-label="Table Navigation">
+                            <ul class="pagination pagination-sm m-0">
+                                
+                                <li class="page-item {{ 'disabled' if page <= 1 }}">
+                                    <a class="page-link" href="?page={{ page - 1 }}&table_search={{ search_query }}">«</a>
+                                </li>
+
+                                {% for p in range(1, total_pages + 1) %}
+                                <li class="page-item {{ 'active' if p == page }}">
+                                    <a class="page-link" href="?page={{ p }}&table_search={{ search_query }}">{{ p }}</a>
+                                </li>
+                                {% endfor %}
+
+                                <li class="page-item {{ 'disabled' if page >= total_pages }}">
+                                    <a class="page-link" href="?page={{ page + 1 }}&table_search={{ search_query }}">»</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+        <!-- /.row -->
+      </div>
+    </section>
+  
+{% endblock content %}

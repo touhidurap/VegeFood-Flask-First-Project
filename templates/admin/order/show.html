@@ -1,0 +1,174 @@
+{% extends "admin/layouts/base.html" %}
+{% block content %}
+   <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Order Details</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="{{  url_for('dashboard') }}">Dashboard</a></li>
+              <li class="breadcrumb-item active"><a href="#">Orders</a></li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+     <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <!-- /.row -->
+        <div class="row">
+          <div class="col-12">
+            {% include 'admin/layouts/_alert_message.html' %}
+            
+            <div class="card">
+              <!-- /.card-header -->
+              <div class="card-body table-responsive p-15">
+                  <div class="row">
+                     <div class="col-md-6">
+                        <table>
+                            <tr>
+                                <!-- <th width="50%"></th> -->
+                                <th width="65%">Oder ID:</th>
+                                <td>{{ order.order_id }}</td>
+                            </tr>
+                            <tr>
+                                <th>Total Amount:</th>
+                                <td>{{ order.total_amount }}</td>
+                            </tr>
+                            <tr>
+                                <th>Status:</th>
+                                <td>{{ order.status }}</td>
+                            </tr>
+                            <tr>
+                                <th>Order Date:</th>
+                                <td>{{ order.date }}</td>
+                            </tr>
+                            
+                        </table>
+                     </div>
+                     <div class="col-md-6">
+                        <table>
+                            <tr>
+                                <th width="40%">Customer Name:</th>
+                                <td>{{ order.name }}</td>
+                            </tr>
+                            <tr>
+                                <th>Customer Address:</th>
+                                <td>{{ order.address }}</td>
+                            </tr>
+                            <tr>
+                                <th>Customer Email:</th>
+                                <td>{{ order.email }}</td>
+                            </tr>
+                            <tr>
+                                <th>Customer Phone:</th>
+                                <td>{{ order.phone }}</td>
+                            </tr>
+                        </table>
+                     </div>
+                  </div>
+                  <div class="row">
+                <!-- <div class="col-md-12">
+                    <a class="btn btn-info" href="#">Processing</a>
+                    <a class="btn btn-primary" href="#">Shifting</a>
+                    <a class="btn btn-success" href="#">Delevered</a>
+                    <a class="btn btn-danger" href="#">Canceled</a>
+                </div> -->
+                <div class="col-md-12 mt-3 mb-3">
+                    <a class="btn btn-info" href="{{ url_for('update_order_status', id=order['id'], new_status='Processing') }}">Processing</a>
+                    
+                    <a class="btn btn-primary" href="{{ url_for('update_order_status', id=order['id'], new_status='Shifting') }}">Shifting</a>
+                    
+                    <a class="btn btn-success" href="{{ url_for('update_order_status', id=order['id'], new_status='Delevered') }}">Delevered</a>
+                    
+                    <a class="btn btn-danger" href="{{ url_for('update_order_status', id=order['id'], new_status='Canceled') }}" onclick="return confirm('Are you sure?')">Canceled</a>
+                </div>
+        </div>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">List</h3>
+
+                <div class="card-tools">
+                  <div class="input-group input-group-sm" style="width: 150px;">
+                    <input type="text" name="table_search" class="form-control float-right" placeholder="Search">
+
+                    <div class="input-group-append">
+                      <button type="submit" class="btn btn-default">
+                        <i class="fas fa-search"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover text-nowrap">
+                  <thead>
+                    <tr>
+                      <th>S/N</th>
+                      <th>Product Image </th>
+                      <th>Product</th>
+                      <th>Product Category</th>
+                      <th>Price</th>
+                      <th>Quantity</th>
+                      <th>Sub Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for item in items %}
+                    <tr>
+                       <td>{{ loop.index }}</td>
+                       <td>
+                           {% if item.product_image %}
+                              <img src="{{ url_for('static', filename='images/' + item.product_image) }}" width="100" class="img-thumbnail">
+                           {% else %}
+                              <span>No Image</span>
+                           {% endif %}
+                        </td>         
+                       <td>{{ item.product_name }}</td>
+                       <td>{{ item.category_name }}</td>
+                       <td>{{ item.price }}</td>
+                       <td>{{ item.quantity }}</td>
+                       <td>{{ item.subtotal }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+                <table table table-hover text-nowrap>
+                    <tr>
+    <th>Status:</th>
+    <!-- <td>
+        {% if order['status'] == 'Processing' %}
+            <span class="badge badge-info">Processing</span>
+        {% elif order['status'] == 'Shifting' %}
+            <span class="badge badge-primary">Shifting</span>
+        {% elif order['status'] == 'Delevered' %}
+            <span class="badge badge-success">Delevered</span>
+        {% elif order['status'] == 'Canceled' %}
+            <span class="badge badge-danger">Canceled</span>
+        {% else %}
+            <span class="badge badge-warning">{{ order['status'] }}</span>
+        {% endif %}
+    </td> -->
+</tr>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+        <!-- /.row -->
+      </div>
+    </section>
+  
+{% endblock content %}
